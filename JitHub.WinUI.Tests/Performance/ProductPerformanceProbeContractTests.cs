@@ -1360,12 +1360,13 @@ public sealed class ProductPerformanceProbeContractTests
             ["repo_manage"] = "JitHub.Core/Services/Repositories/GitHubRepositoryIndexService.cs",
             ["repo_search"] = "JitHub.Core/Services/Repositories/GitHubRepositorySearchQueryService.cs",
             ["repo_code"] = "JitHub.Core/Services/CodeViewer/GitHubRepoCodeQueryService.cs",
-            ["repo_issues"] = "JitHub.Core/Services/Issues/GitHubIssueQueryService.cs",
             ["repo_pull_requests"] = "JitHub.Core/Services/PullRequests/GitHubPullRequestQueryService.cs",
             ["repo_commits"] = "JitHub.Core/Services/Commits/GitHubCommitQueryService.cs"
         };
 
-        Assert.Equal(14, consumers.Count);
+        // The other canonical route, repo_issues, is covered by running its code in
+        // JitHub.Core.Tests: GitHubIssueQueryServicePerformanceFixtureTests.
+        Assert.Equal(13, consumers.Count);
         foreach ((string route, string relativePath) in consumers)
         {
             string source = File.ReadAllText(Path.Combine(root, relativePath.Replace('/', Path.DirectorySeparatorChar)));

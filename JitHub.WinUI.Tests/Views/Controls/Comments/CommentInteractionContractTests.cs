@@ -238,20 +238,14 @@ public sealed class CommentInteractionContractTests
     }
 
     [Fact]
-    public void PreviewDataExercisesReactionCountsAndNestedReviewReplies()
+    public void PullRequestPreviewDataExercisesReactionCountsAndNestedReviewReplies()
     {
-        string issues = File.ReadAllText(ReadPath(
-            "JitHub.Core",
-            "Services",
-            "Issues",
-            "GitHubIssueQueryService.cs"));
         string pullRequests = File.ReadAllText(ReadPath(
             "JitHub.Core",
             "Services",
             "PullRequests",
             "GitHubPullRequestQueryService.cs"));
 
-        Assert.Contains("PlusOne = 3", issues, StringComparison.Ordinal);
         Assert.Contains("PlusOne = 4", pullRequests, StringComparison.Ordinal);
         Assert.Contains("InReplyToId = 200", pullRequests, StringComparison.Ordinal);
         Assert.Contains("Hooray = 1", pullRequests, StringComparison.Ordinal);
