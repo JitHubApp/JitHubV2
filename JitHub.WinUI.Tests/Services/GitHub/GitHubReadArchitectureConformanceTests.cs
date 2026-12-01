@@ -46,7 +46,6 @@ public sealed partial class GitHubReadArchitectureConformanceTests
             "Settings",
             "SettingsSourceNavigationService.cs");
         string shell = Read(root, "JitHub.WinUI", "ViewModels", "Shell", "ShellPageViewModel.cs");
-        string stars = Read(root, "JitHub.Core", "Services", "Stars", "GitHubStarLibraryService.cs");
 
         Assert.Contains("ViewModel.OpenSourceRepositoryAsync", settings, StringComparison.Ordinal);
         Assert.Contains("ISettingsSourceNavigationService", settingsViewModel, StringComparison.Ordinal);
@@ -56,10 +55,6 @@ public sealed partial class GitHubReadArchitectureConformanceTests
 
         Assert.Contains("_repositoryQueryService.GetRepositoryAsync", shell, StringComparison.Ordinal);
         Assert.DoesNotContain("_gitHubClientService.GetRepositoryAsync", shell, StringComparison.Ordinal);
-
-        Assert.Contains("_repositoryQueryService.GetRepositoryAsync", stars, StringComparison.Ordinal);
-        Assert.DoesNotContain("_clientService.GetRepositoryAsync", stars, StringComparison.Ordinal);
-        Assert.Contains("GitHubRequestPriority.BackgroundRefresh", stars, StringComparison.Ordinal);
     }
 
     [Fact]

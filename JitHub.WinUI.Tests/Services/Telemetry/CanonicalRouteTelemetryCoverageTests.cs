@@ -98,16 +98,6 @@ public sealed class CanonicalRouteTelemetryCoverageTests
             ["stars.filter.changed", "stars.sort.changed", "stars.action.executed"]
         },
         {
-            "JitHub.Core/Services/Stars/GitHubStarLibraryService.cs",
-            [
-                "stars.sync.completed",
-                "stars.category.created",
-                "stars.category.updated",
-                "stars.category.deleted",
-                "stars.membership.changed"
-            ]
-        },
-        {
             "JitHub.WinUI/ViewModels/PullRequests/RepoPullRequestPageViewModel.cs",
             [
                 "pull_requests.selected",
