@@ -26,6 +26,9 @@ internal sealed class ScriptedGitHubQueryService : IGitHubQueryService
     /// <summary>The account and tags of each invalidation. The account is null if none was given.</summary>
     public List<(string? UserId, IReadOnlyList<string> Tags)> Invalidations { get; } = [];
 
+    /// <summary>When set, each invalidation is recorded and then fails with this exception.</summary>
+    public Exception? InvalidationFailure { get; set; }
+
     public Task<CachedResult<T>> GetAsync<T>(
         GitHubQuery<T> query,
         QueryFetchPolicy fetchPolicy,
@@ -45,7 +48,7 @@ internal sealed class ScriptedGitHubQueryService : IGitHubQueryService
     public Task InvalidateTagsAsync(IReadOnlyCollection<string> tags, CancellationToken cancellationToken = default)
     {
         Invalidations.Add((null, tags.ToArray()));
-        return Task.CompletedTask;
+        return InvalidationFailure is null ? Task.CompletedTask : Task.FromException(InvalidationFailure);
     }
 
     public Task InvalidateTagsAsync(
@@ -54,7 +57,7 @@ internal sealed class ScriptedGitHubQueryService : IGitHubQueryService
         CancellationToken cancellationToken = default)
     {
         Invalidations.Add((userId, tags.ToArray()));
-        return Task.CompletedTask;
+        return InvalidationFailure is null ? Task.CompletedTask : Task.FromException(InvalidationFailure);
     }
 
     // If the script throws, the returned task fails, as it does in the real
