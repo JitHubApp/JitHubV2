@@ -903,13 +903,8 @@ public sealed class ProductPerformanceProbeContractTests
             codePreviewSource.ReplaceLineEndings("\n"),
             StringComparison.Ordinal);
 
-        string pullRequestQueryService = File.ReadAllText(Path.Combine(
-            root,
-            "JitHub.Core",
-            "Services",
-            "PullRequests",
-            "GitHubPullRequestQueryService.cs"));
-        Assert.Contains("ProductPerformanceReadiness.IsEnabled ? 8 : 1", pullRequestQueryService, StringComparison.Ordinal);
+        // JitHub.Core.Tests runs the pull request preview code instead:
+        // GitHubPullRequestQueryServicePerformanceFixtureTests.Comments_AreEightWhilePerformanceIsMeasured.
 
         string repository = File.ReadAllText(Path.Combine(root, "JitHub.WinUI", "Views", "Pages", "RepoDetailPage.xaml"));
         Assert.Contains("x:Load=\"{x:Bind ShouldLoadRepositoryStatButtons, Mode=OneWay}\"", repository, StringComparison.Ordinal);
@@ -1359,14 +1354,14 @@ public sealed class ProductPerformanceProbeContractTests
             ["repo_manage"] = "JitHub.Core/Services/Repositories/GitHubRepositoryIndexService.cs",
             ["repo_search"] = "JitHub.Core/Services/Repositories/GitHubRepositorySearchQueryService.cs",
             ["repo_code"] = "JitHub.Core/Services/CodeViewer/GitHubRepoCodeQueryService.cs",
-            ["repo_pull_requests"] = "JitHub.Core/Services/PullRequests/GitHubPullRequestQueryService.cs",
             ["repo_commits"] = "JitHub.Core/Services/Commits/GitHubCommitQueryService.cs"
         };
 
         // The other canonical routes are covered by running their code in
         // JitHub.Core.Tests: repo_issues by GitHubIssueQueryServicePerformanceFixtureTests,
-        // and gists by GitHubGistQueryServicePerformanceFixtureTests.
-        Assert.Equal(12, consumers.Count);
+        // gists by GitHubGistQueryServicePerformanceFixtureTests, and repo_pull_requests
+        // by GitHubPullRequestQueryServicePerformanceFixtureTests.
+        Assert.Equal(11, consumers.Count);
         foreach ((string route, string relativePath) in consumers)
         {
             string source = File.ReadAllText(Path.Combine(root, relativePath.Replace('/', Path.DirectorySeparatorChar)));
