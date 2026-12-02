@@ -71,9 +71,10 @@ public sealed class ReleaseExceptionContainmentContractTests
     [Fact]
     public void GitHubErrorReaders_DoNotConvertCancellationIntoApiFailures()
     {
+        // Gists' error reader is covered by running its code in JitHub.Core.Tests:
+        // GitHubGistQueryServiceMutationTests.Mutation_CancellationWhileReadingTheErrorIsNotAnApiFailure.
         string[] sourceFiles =
         [
-            ProductSourceTree.GetFullPath("Services/Gists/GitHubGistQueryService.cs"),
             ProductSourceTree.GetFullPath("Services/Notifications/GitHubNotificationQueryService.cs"),
             ProductSourceTree.GetFullPath("Services/Profile/GitHubGraphQlTransport.cs"),
             ProductSourceTree.GetFullPath("Services/Profile/GitHubProfileQueryService.cs")

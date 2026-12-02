@@ -1355,7 +1355,6 @@ public sealed class ProductPerformanceProbeContractTests
             ["my_issues"] = "JitHub.Core/Services/Me/GitHubMeQueryService.cs",
             ["my_pull_requests"] = "JitHub.Core/Services/Me/GitHubMeQueryService.cs",
             ["stars"] = "JitHub.Core/Services/Stars/GitHubStarQueryService.cs",
-            ["gists"] = "JitHub.Core/Services/Gists/GitHubGistQueryService.cs",
             ["notifications"] = "JitHub.Core/Services/Notifications/GitHubNotificationQueryService.cs",
             ["repo_manage"] = "JitHub.Core/Services/Repositories/GitHubRepositoryIndexService.cs",
             ["repo_search"] = "JitHub.Core/Services/Repositories/GitHubRepositorySearchQueryService.cs",
@@ -1364,9 +1363,10 @@ public sealed class ProductPerformanceProbeContractTests
             ["repo_commits"] = "JitHub.Core/Services/Commits/GitHubCommitQueryService.cs"
         };
 
-        // The other canonical route, repo_issues, is covered by running its code in
-        // JitHub.Core.Tests: GitHubIssueQueryServicePerformanceFixtureTests.
-        Assert.Equal(13, consumers.Count);
+        // The other canonical routes are covered by running their code in
+        // JitHub.Core.Tests: repo_issues by GitHubIssueQueryServicePerformanceFixtureTests,
+        // and gists by GitHubGistQueryServicePerformanceFixtureTests.
+        Assert.Equal(12, consumers.Count);
         foreach ((string route, string relativePath) in consumers)
         {
             string source = File.ReadAllText(Path.Combine(root, relativePath.Replace('/', Path.DirectorySeparatorChar)));

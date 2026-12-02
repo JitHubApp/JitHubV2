@@ -433,7 +433,7 @@ public sealed class GitHubGistQueryServiceTests : IDisposable
             "42",
             "https://gist.githubusercontent.com/octo/id/raw/revision/streamed-large.txt"));
 
-        Assert.True(handler.Stream.BytesRead <= GitHubGistQueryService.MaximumRawFileBytes + 1);
+        Assert.True(handler.Stream.BytesRead <= GistRawFileContent.MaximumBytes + 1);
     }
 
     [Fact]
@@ -575,7 +575,7 @@ public sealed class GitHubGistQueryServiceTests : IDisposable
     [Fact]
     public void FileRenderPolicy_CapsTenMiBPreviewWithinInteractiveBudget()
     {
-        string content = new('x', GitHubGistQueryService.MaximumRawFileBytes);
+        string content = new('x', GistRawFileContent.MaximumBytes);
 
         Stopwatch stopwatch = Stopwatch.StartNew();
         GistFileRenderModel result = GistFileRenderPolicy.Create(content);
@@ -1502,7 +1502,7 @@ public sealed class GitHubGistQueryServiceTests : IDisposable
     {
         public OversizedLengthContent()
         {
-            Headers.ContentLength = GitHubGistQueryService.MaximumRawFileBytes + 1L;
+            Headers.ContentLength = GistRawFileContent.MaximumBytes + 1L;
             Headers.ContentType = new MediaTypeHeaderValue("text/plain");
         }
 
@@ -1516,14 +1516,14 @@ public sealed class GitHubGistQueryServiceTests : IDisposable
 
         protected override bool TryComputeLength(out long length)
         {
-            length = GitHubGistQueryService.MaximumRawFileBytes + 1L;
+            length = GistRawFileContent.MaximumBytes + 1L;
             return true;
         }
     }
 
     private sealed class OversizedStreamHandler : HttpMessageHandler
     {
-        public CountingReadStream Stream { get; } = new(GitHubGistQueryService.MaximumRawFileBytes + 1L);
+        public CountingReadStream Stream { get; } = new(GistRawFileContent.MaximumBytes + 1L);
 
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,

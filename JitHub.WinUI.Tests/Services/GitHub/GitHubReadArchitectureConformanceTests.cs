@@ -18,7 +18,9 @@ public sealed partial class GitHubReadArchitectureConformanceTests
             "GitHubRestTransport.cs",
             "GitHubService.cs",
             "GitHubService.Post.cs",
-            "GitHubGistQueryService.cs",
+            // Gist changes, and full raw files, which are downloaded without a token.
+            "GistMutationClient.cs",
+            "GistRawFileDownloader.cs",
             "GitHubNotificationQueryService.cs",
             // GraphQL HTTP is confined to its protocol adapter. Profile's direct HTTP is mutation-only.
             "GitHubGraphQlTransport.cs",
