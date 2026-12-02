@@ -237,18 +237,11 @@ public sealed class CommentInteractionContractTests
         Assert.Contains("ViewModel.HasReactionError, Mode=TwoWay", legacyCommentXaml, StringComparison.Ordinal);
     }
 
+    // The pull request preview data's reaction counts and nested review reply are
+    // checked by running it in JitHub.Core.Tests: GitHubPullRequestQueryServicePreviewTests.
     [Fact]
-    public void PullRequestPreviewDataExercisesReactionCountsAndNestedReviewReplies()
+    public void PullRequestPageKeepsCommentMinimizationOverrides()
     {
-        string pullRequests = File.ReadAllText(ReadPath(
-            "JitHub.Core",
-            "Services",
-            "PullRequests",
-            "GitHubPullRequestQueryService.cs"));
-
-        Assert.Contains("PlusOne = 4", pullRequests, StringComparison.Ordinal);
-        Assert.Contains("InReplyToId = 200", pullRequests, StringComparison.Ordinal);
-        Assert.Contains("Hooray = 1", pullRequests, StringComparison.Ordinal);
         Assert.Contains("_commentMinimizationOverrides", File.ReadAllText(ReadPath(
             "JitHub.WinUI",
             "ViewModels",

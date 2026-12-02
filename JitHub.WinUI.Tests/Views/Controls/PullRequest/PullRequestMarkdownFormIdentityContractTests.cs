@@ -73,11 +73,6 @@ public sealed class PullRequestMarkdownFormIdentityContractTests
                 .EnumerateFiles(ReadPath("JitHub.WinUI.Automation", "Probes", "PullRequests"), "*.cs")
                 .Order(StringComparer.Ordinal)
                 .Select(File.ReadAllText));
-        string queryFixture = File.ReadAllText(ReadPath(
-            "JitHub.Core",
-            "Services",
-            "PullRequests",
-            "GitHubPullRequestQueryService.cs"));
 
         Assert.Contains("pull-request-reply-identities", harness, StringComparison.Ordinal);
         Assert.Contains("--scenario=pr-reply-identities", harness, StringComparison.Ordinal);
@@ -85,9 +80,9 @@ public sealed class PullRequestMarkdownFormIdentityContractTests
         Assert.Contains("initialEditors.SequenceEqual(recreatedEditors", harness, StringComparison.Ordinal);
         Assert.Contains("RepoDetailCompactCommandsButton", harness, StringComparison.Ordinal);
         Assert.DoesNotContain("RepoDetailActionsMenuButton", harness, StringComparison.Ordinal);
-        Assert.Contains("IsReplyIdentityAutomationScenario", queryFixture, StringComparison.Ordinal);
-        Assert.Contains("User = null!", queryFixture, StringComparison.Ordinal);
-        Assert.Contains("Id = 0", queryFixture, StringComparison.Ordinal);
+        // The scenario's reviews and comments without IDs are checked by running the
+        // preview code in JitHub.Core.Tests: GitHubPullRequestQueryServicePerformanceFixtureTests
+        // .ReplyIdentityScenario_AddsReviewsAndCommentsWithoutIds.
     }
 
     private static string ReadPath(params string[] segments) =>

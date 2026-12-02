@@ -111,11 +111,6 @@ public sealed class PullRequestResponsiveActionContractTests
             "Probes",
             "PullRequests",
             "PullRequestsResponsiveWorkspaceProbe.cs"));
-        string queryService = File.ReadAllText(SourcePath(
-            "JitHub.Core",
-            "Services",
-            "PullRequests",
-            "GitHubPullRequestQueryService.cs"));
 
         Assert.Contains("--scenario=pr-shy-header", automation, StringComparison.Ordinal);
         Assert.Contains("ExercisePullRequestShyHeaderSection", automation, StringComparison.Ordinal);
@@ -126,9 +121,9 @@ public sealed class PullRequestResponsiveActionContractTests
             Assert.Contains($"RepoPullRequestsSection_{section}", automation, StringComparison.Ordinal);
         }
 
-        Assert.Contains("IsShyHeaderAutomationScenario", queryService, StringComparison.Ordinal);
-        Assert.Contains("Enumerable.Range(1, 160)", queryService, StringComparison.Ordinal);
-        Assert.Contains("Enumerable.Range(1, 24)", queryService, StringComparison.Ordinal);
+        // The scenario's long sections are checked by running the preview code in
+        // JitHub.Core.Tests: GitHubPullRequestQueryServicePerformanceFixtureTests
+        // .ShyHeaderScenario_FillsEverySectionPastTheHeader.
     }
 
     private static string SourcePath(params string[] segments)
