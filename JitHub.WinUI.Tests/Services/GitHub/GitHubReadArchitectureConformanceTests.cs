@@ -14,7 +14,7 @@ public sealed partial class GitHubReadArchitectureConformanceTests
         new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             // Protocol/compatibility adapters. Reachable pages must consume their query facades instead.
-            "GitHubClientService.cs",
+            "GitHubApiConnection.cs",
             "GitHubRestTransport.cs",
             "GitHubService.cs",
             "GitHubService.Post.cs",
