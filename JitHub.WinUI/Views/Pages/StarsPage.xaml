@@ -5,9 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:viewmodels="using:JitHub.WinUI.ViewModels.Stars"
     xmlns:stars="using:JitHub.Core.ViewModels.Stars"
-    x:DataType="viewmodels:StarLibraryPageViewModel"
+    x:DataType="stars:StarLibraryPageViewModel"
     Background="{ThemeResource AppCanvasBrush}"
     mc:Ignorable="d">
 
@@ -36,7 +35,7 @@
             <Setter Property="CornerRadius" Value="{ThemeResource AppRadiusNone}" />
         </Style>
 
-        <DataTemplate x:Key="NavigationItemTemplate" x:DataType="viewmodels:StarNavigationItem">
+        <DataTemplate x:Key="NavigationItemTemplate" x:DataType="stars:StarNavigationItem">
             <Grid
                 MinHeight="{ThemeResource AppDimension38}"
                 VerticalAlignment="Center"
@@ -278,7 +277,7 @@
                                     </Style>
                                 </GroupStyle.HeaderContainerStyle>
                                 <GroupStyle.HeaderTemplate>
-                                    <DataTemplate x:DataType="viewmodels:StarNavigationGroup">
+                                    <DataTemplate x:DataType="stars:StarNavigationGroup">
                                         <TextBlock
                                             Margin="{ThemeResource AppMargin14_10_14_6}"
                                             Style="{StaticResource SectionSecondaryTextBlockStyle}"
@@ -424,7 +423,7 @@
                             <Flyout Placement="BottomEdgeAlignedRight">
                                 <ContentPresenter Content="{x:Bind ViewModel}">
                                     <ContentPresenter.ContentTemplate>
-                                        <DataTemplate x:DataType="viewmodels:StarLibraryPageViewModel">
+                                        <DataTemplate x:DataType="stars:StarLibraryPageViewModel">
                                             <StackPanel Width="{ThemeResource AppDimension272}" Spacing="{ThemeResource AppGap10}">
                                                 <TextBlock x:Uid="PagesStarsPageTextBlockFilterStars" FontSize="{ThemeResource AppFontSize16}" FontWeight="{ThemeResource AppFontWeightSemibold}" Text="Filter stars" />
                                                 <ComboBox x:Uid="PagesStarsPageStarsFilterLanguage" AutomationProperties.AutomationId="StarsFilterLanguage" AutomationProperties.Name="Filter by language" Header="Language" ItemsSource="{x:Bind LanguageOptions}" SelectedItem="{x:Bind SelectedLanguage, Mode=TwoWay}" Style="{StaticResource AppLabeledComboBoxStyle}" />
@@ -464,7 +463,7 @@
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="viewmodels:StarFilterChipViewItem">
+                        <DataTemplate x:DataType="stars:StarFilterChipViewItem">
                             <Button
                                 Margin="{ThemeResource AppMargin0_0_6_4}"
                                 Padding="{ThemeResource AppPadding9_4}"

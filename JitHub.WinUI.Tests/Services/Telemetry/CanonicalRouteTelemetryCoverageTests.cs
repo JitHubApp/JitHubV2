@@ -94,7 +94,7 @@ public sealed class CanonicalRouteTelemetryCoverageTests
             ["repositories.sync.completed"]
         },
         {
-            "JitHub.WinUI/ViewModels/Stars/StarLibraryPageViewModel.cs",
+            "JitHub.Core/ViewModels/Stars/StarLibraryPageTelemetry.cs",
             ["stars.filter.changed", "stars.sort.changed", "stars.action.executed"]
         },
         {

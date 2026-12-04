@@ -52,41 +52,16 @@ public sealed class ApplicationBackgroundWorkIntegrationTests
     }
 
     [Fact]
-    public void StarsProjectionRefreshes_AreAccountCoordinatedAndHaveNoDetachedTaskRun()
+    public void StarsPage_StaysCachedAcrossNavigationAndNeverDisposesItsViewModel()
     {
-        string source = Read("JitHub.WinUI", "ViewModels", "Stars", "StarLibraryPageViewModel.cs");
-
-        Assert.Contains("ScheduleProjectionRefresh(StarProjectionRefresh.SyncStatus)", source, StringComparison.Ordinal);
-        Assert.Contains("ScheduleAccountTask(", source, StringComparison.Ordinal);
-        Assert.Contains("new ApplicationTaskOptions(taskName, _userId)", source, StringComparison.Ordinal);
-        Assert.Contains("_pageLifetime.Token", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("_ = RefreshNavigationAsync()", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("_ = RefreshFromStoreAsync()", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("_ = UpdateSyncStatusAsync()", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("_ = Task.Run", source, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void StarsCachedPage_LivesAcrossNavigationAndSnapshotProjectionIsSilent()
-    {
+        // The view model's loading and live updates are tested in
+        // JitHub.Core.Tests/ViewModels/Stars; this checks only the page that hosts it.
         string pageSource = Read("JitHub.WinUI", "Views", "Pages", "StarsPage.xaml.cs");
-        string viewModelSource = Read("JitHub.WinUI", "ViewModels", "Stars", "StarLibraryPageViewModel.cs");
-        string projection = ExtractMethod(
-            viewModelSource,
-            "private void ApplyNavigationSnapshot",
-            "private void ApplyPage");
 
         Assert.DoesNotContain("Unloaded +=", pageSource, StringComparison.Ordinal);
         Assert.DoesNotContain("ViewModel.Dispose()", pageSource, StringComparison.Ordinal);
         Assert.Contains("NavigationCacheMode = NavigationCacheMode.Required", pageSource, StringComparison.Ordinal);
         Assert.Contains("await ViewModel.InitializeAsync()", pageSource, StringComparison.Ordinal);
-        Assert.Contains("Task.Run(", viewModelSource, StringComparison.Ordinal);
-        Assert.Contains("ViewModelBase, IDisposable", viewModelSource, StringComparison.Ordinal);
-        Assert.Contains("_suppressQueryChanges = true", projection, StringComparison.Ordinal);
-        Assert.Contains("_suppressQueryChanges = wasSuppressingQueryChanges", projection, StringComparison.Ordinal);
-        Assert.Contains("SelectedLanguage = ReplaceOptions", projection, StringComparison.Ordinal);
-        Assert.Contains("SelectedOwner = ReplaceOptions", projection, StringComparison.Ordinal);
-        Assert.Contains("SelectedTopic = ReplaceOptions", projection, StringComparison.Ordinal);
     }
 
     [Fact]
