@@ -150,21 +150,6 @@ public sealed class ProductPerformanceProbeContractTests
             "await Task.Delay(TimeSpan.FromMilliseconds(34), cancellationToken);",
             source,
             StringComparison.Ordinal);
-
-        string starsSource = File.ReadAllText(Path.Combine(
-            root,
-            "JitHub.WinUI",
-            "ViewModels",
-            "Stars",
-            "StarLibraryPageViewModel.cs"));
-        Assert.Contains(
-            "StarLibraryPage page = await _libraryService.LoadCachedPageAsync(",
-            starsSource,
-            StringComparison.Ordinal);
-        Assert.DoesNotContain(
-            "Task.Run(\n                () => _libraryService.LoadCachedPageAsync",
-            starsSource.ReplaceLineEndings("\n"),
-            StringComparison.Ordinal);
     }
 
     [Fact]

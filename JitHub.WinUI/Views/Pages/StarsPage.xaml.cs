@@ -11,7 +11,6 @@ using JitHub.Core.ViewModels.Stars;
 using JitHub.Performance.Readiness;
 using JitHub.WinUI.Helpers;
 using JitHub.WinUI.Performance;
-using JitHub.WinUI.ViewModels.Stars;
 using JitHub.WinUI.Views.Dialogs;
 using JitHub.WinUI.Views.Layout;
 using Microsoft.UI.Xaml;
