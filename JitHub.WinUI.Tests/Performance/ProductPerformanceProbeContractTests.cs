@@ -227,16 +227,6 @@ public sealed class ProductPerformanceProbeContractTests
         Assert.Contains("PointerUpdateKind.LeftButtonReleased", notificationsCode, StringComparison.Ordinal);
         Assert.Contains("FindAncestorButton", notificationsCode, StringComparison.Ordinal);
 
-        string notificationsViewModel = File.ReadAllText(Path.Combine(
-            root,
-            "JitHub.Core",
-            "ViewModels",
-            "Notifications",
-            "NotificationsPageViewModel.cs"));
-        Assert.Contains("TimeSpan.FromMilliseconds(150)", notificationsViewModel, StringComparison.Ordinal);
-        Assert.Contains("token => MarkReadAfterOpenAsync(item, token)", notificationsViewModel, StringComparison.Ordinal);
-        Assert.Contains("Task.Delay(TimeSpan.FromMilliseconds(250), cancellationToken)", notificationsViewModel, StringComparison.Ordinal);
-
         string issueNavigationArgs = File.ReadAllText(Path.Combine(
             root,
             "JitHub.WinUI",

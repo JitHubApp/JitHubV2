@@ -69,7 +69,7 @@ public sealed class CanonicalRouteTelemetryCoverageTests
             ]
         },
         {
-            "JitHub.Core/ViewModels/Notifications/NotificationsPageViewModel.cs",
+            "JitHub.Core/ViewModels/Notifications/NotificationsPageTelemetry.cs",
             ["notifications.opened", "notifications.list.loaded", "notifications.filter.changed", "notifications.action.executed"]
         },
         {
