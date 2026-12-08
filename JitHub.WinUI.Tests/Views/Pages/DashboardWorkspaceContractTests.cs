@@ -138,7 +138,6 @@ public sealed class DashboardWorkspaceContractTests
             string.Equals((string?)element.Attribute(xaml + "Key"), "DashboardCompactMetricTemplate", StringComparison.Ordinal));
         XElement horizontalPanel = Assert.Single(compact.Descendants(), element => element.Name.LocalName == "ItemsStackPanel");
         string source = File.ReadAllText(Path("JitHub.WinUI", "Views", "Pages", "DashboardPage.xaml.cs"));
-        string models = File.ReadAllText(Path("JitHub.WinUI", "ViewModels", "Dashboard", "DashboardModels.cs"));
         string contracts = File.ReadAllText(Path("JitHub.Core", "Services", "Dashboard", "DashboardHomeContracts.cs"));
         string queryService = File.ReadAllText(Path("JitHub.Core", "Services", "Dashboard", "GitHubDashboardQueryService.cs"));
         string brushes = File.ReadAllText(Path("JitHub.WinUI", "Styles", "Foundation", "Tokens.Brushes.xaml"));
@@ -188,8 +187,8 @@ public sealed class DashboardWorkspaceContractTests
         Assert.DoesNotContain("_overviewUpwardRevealTravel", source, StringComparison.Ordinal);
         Assert.DoesNotContain("restoreAnchor", source, StringComparison.Ordinal);
         Assert.Contains("RegisterPropertyChangedCallback", source, StringComparison.Ordinal);
-        Assert.Contains("public string TransitionId => Metric.Id switch", models, StringComparison.Ordinal);
-        Assert.DoesNotContain("public string TransitionId => Label switch", models, StringComparison.Ordinal);
+        // DashboardMetricViewItemTests in JitHub.Core.Tests check that each metric's
+        // transition id follows its id, not its label.
         foreach (string id in new[] { "Repositories", "Issues", "PullRequests", "Followers" })
         {
             Assert.Contains($"public const string {id}", contracts, StringComparison.Ordinal);
@@ -202,53 +201,11 @@ public sealed class DashboardWorkspaceContractTests
         Assert.Contains("x:Key=\"AppCanvasMaterialTintColor\"", colors, StringComparison.Ordinal);
     }
 
+    // Which widgets offer View all, keyed in-place refreshes, quick action routes, widget
+    // heights and card widths are covered by the DashboardPageViewModel tests in
+    // JitHub.Core.Tests, which run the view model.
     [Fact]
-    public void OnlyCanonicalNotificationsWorkspaceExposesViewAll()
-    {
-        string models = File.ReadAllText(Path(
-            "JitHub.WinUI",
-            "ViewModels",
-            "Dashboard",
-            "DashboardModels.cs"));
-        string viewModel = File.ReadAllText(Path(
-            "JitHub.WinUI",
-            "ViewModels",
-            "Dashboard",
-            "DashboardPageViewModel.cs"));
-
-        Assert.Contains("public bool HasViewAll => IsNotifications;", models, StringComparison.Ordinal);
-        Assert.Contains("case DashboardWidgetIds.Notifications:", viewModel, StringComparison.Ordinal);
-        Assert.Contains("_shellViewModel.TryOpenNotificationsPage()", viewModel, StringComparison.Ordinal);
-        Assert.Contains("TelemetryTaxonomy.NavigationResult(", viewModel, StringComparison.Ordinal);
-        Assert.DoesNotContain("_shellViewModel.OpenMyIssuesPage", viewModel, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void DashboardDataRefreshesUseKeyedSnapshotsInsteadOfBlankingCollections()
-    {
-        string source = File.ReadAllText(Path(
-            "JitHub.WinUI",
-            "ViewModels",
-            "Dashboard",
-            "DashboardPageViewModel.cs"));
-
-        foreach (string collection in new[]
-        {
-            "RecentActivity",
-            "RecentRepositoriesPreview",
-            "RecommendedRepositoriesPreview",
-            "Notifications",
-            "NotificationsPreview",
-            "Metrics"
-        })
-        {
-            Assert.Contains($"{collection}.ApplySnapshot(", source, StringComparison.Ordinal);
-            Assert.DoesNotContain($"{collection}.Clear()", source, StringComparison.Ordinal);
-        }
-    }
-
-    [Fact]
-    public void QuickActionsAreUniformAndRouteWithoutAnActiveRepository()
+    public void QuickActionCardsAreUniform()
     {
         XDocument document = XDocument.Load(Path(
             "JitHub.WinUI",
@@ -260,21 +217,9 @@ public sealed class DashboardWorkspaceContractTests
             element.Attribute(xaml + "Key")?.Value == "DashboardQuickActionTemplate");
         XElement quickActionButton = Assert.Single(quickActionTemplate.Elements(), element =>
             element.Name.LocalName == "Button");
-        string viewModel = File.ReadAllText(Path(
-            "JitHub.WinUI",
-            "ViewModels",
-            "Dashboard",
-            "DashboardPageViewModel.cs"));
 
         Assert.Equal("{ThemeResource AppDimension94}", quickActionButton.Attribute("Height")?.Value);
         Assert.Equal("Stretch", quickActionButton.Attribute("VerticalContentAlignment")?.Value);
-        Assert.Contains("_shellViewModel.TryOpenMyIssuesPage", viewModel, StringComparison.Ordinal);
-        Assert.Contains("_shellViewModel.TryOpenMyPullRequestsPage", viewModel, StringComparison.Ordinal);
-        Assert.DoesNotContain("_shellViewModel.TryOpenActiveRepositoryIssues", viewModel, StringComparison.Ordinal);
-        Assert.DoesNotContain("_shellViewModel.TryOpenActiveRepositoryPullRequests", viewModel, StringComparison.Ordinal);
-        Assert.Contains("DashboardWidgetIds.Repositories => 370", viewModel, StringComparison.Ordinal);
-        Assert.Contains("DashboardWidgetIds.QuickActions => 220", viewModel, StringComparison.Ordinal);
-        Assert.Contains("Math.Clamp(Math.Floor(contentWidth / Math.Max(1, QuickActions.Count)) - 8, 104, 124)", viewModel, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -392,24 +337,17 @@ public sealed class DashboardWorkspaceContractTests
     [Fact]
     public void OpeningUnreadNotificationUsesOneSharedSupportedMarkReadWorkflow()
     {
-        string source = File.ReadAllText(Path(
-            "JitHub.WinUI",
-            "ViewModels",
-            "Dashboard",
-            "DashboardPageViewModel.cs"));
+        // How Home opens a notification through this workflow is covered by
+        // DashboardPageViewModelNotificationTests in JitHub.Core.Tests.
         string workflow = File.ReadAllText(Path(
             "JitHub.Core",
             "Services",
             "Notifications",
             "NotificationOpenWorkflow.cs"));
 
-        Assert.Contains("new AsyncRelayCommand(() => OpenNotificationAsync(notification))", source, StringComparison.Ordinal);
-        Assert.Contains("_notificationOpenWorkflow.ExecuteAsync(", source, StringComparison.Ordinal);
-        Assert.Contains("_shellViewModel.OpenNotification(notification, \"home\")", source, StringComparison.Ordinal);
         Assert.Contains("BeginReadStateMutation(", workflow, StringComparison.Ordinal);
         Assert.Contains("_queryService.MarkThreadReadAsync(", workflow, StringComparison.Ordinal);
-        Assert.DoesNotContain("MarkThreadUnreadAsync", source + workflow, StringComparison.Ordinal);
-        Assert.DoesNotContain("Notifications.Clear()", source, StringComparison.Ordinal);
+        Assert.DoesNotContain("MarkThreadUnreadAsync", workflow, StringComparison.Ordinal);
     }
 
     [Fact]

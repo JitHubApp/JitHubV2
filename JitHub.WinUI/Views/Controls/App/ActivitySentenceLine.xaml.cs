@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System;
 using System.Linq;
 using JitHub.WinUI.Helpers;
-using JitHub.WinUI.Models.Activities;
+using JitHub.Core.ViewModels.Activities;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;

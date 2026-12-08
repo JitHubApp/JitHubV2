@@ -1,4 +1,4 @@
-using JitHub.WinUI.Models.Activities;
+using JitHub.Core.ViewModels.Activities;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 

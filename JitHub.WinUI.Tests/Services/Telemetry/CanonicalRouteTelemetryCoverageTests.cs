@@ -32,7 +32,7 @@ public sealed class CanonicalRouteTelemetryCoverageTests
             ["shell.command.opened", "shell.command.executed", "shell.route.opened", "shell.repo.selected"]
         },
         {
-            "JitHub.WinUI/ViewModels/Dashboard/DashboardPageViewModel.cs",
+            "JitHub.Core/ViewModels/Dashboard/DashboardPageTelemetry.cs",
             [
                 "dashboard.opened",
                 "dashboard.refresh.started",

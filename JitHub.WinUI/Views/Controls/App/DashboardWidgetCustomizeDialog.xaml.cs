@@ -1,5 +1,5 @@
 using JitHub.WinUI.Services.Dialogs;
-using JitHub.WinUI.ViewModels.Dashboard;
+using JitHub.Core.ViewModels.Dashboard;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 

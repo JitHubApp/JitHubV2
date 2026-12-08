@@ -29,7 +29,6 @@ using JitHub.Core.Services.Telemetry;
 using JitHub.Core.ViewModels.Collections;
 using JitHub.Core.ViewModels.Repositories;
 using JitHub.WinUI.Models.Navigation;
-using JitHub.WinUI.ViewModels.Dashboard;
 using JitHub.WinUI.ViewModels.Shell;
 
 namespace JitHub.WinUI.ViewModels.Profile;
@@ -1720,7 +1719,7 @@ public sealed partial class ProfilePageViewModel : ViewModelBase
             result.Completeness,
             visibleRowsAreCached);
 
-    internal static string FormatCount(int value) => DashboardRepositoryCardItem.FormatCount(value);
+    internal static string FormatCount(int value) => RepositoryDisplayFormatter.FormatCount(value);
 
     private static string? NormalizeNullable(string? value) => value?.Trim();
 }
@@ -1998,9 +1997,9 @@ public sealed partial class ProfileRepositoryViewItem : ObservableObject
         Url = repository.HtmlUrl ?? string.Empty
     };
 
-    private static string FormatMetric(int value) => DashboardRepositoryCardItem.FormatCount(value);
+    private static string FormatMetric(int value) => RepositoryDisplayFormatter.FormatCount(value);
 
-    private static string FormatUpdated(DateTimeOffset? updatedAt) => DashboardRepositoryCardItem.FormatRelativeTime(updatedAt);
+    private static string FormatUpdated(DateTimeOffset? updatedAt) => RepositoryDisplayFormatter.FormatRelativeUpdate(updatedAt);
 
 }
 
@@ -2110,7 +2109,7 @@ public sealed partial class ProfileActivityItem : ObservableObject
         Key = DashboardActivityMerger.CreateStableActivityId(activity),
         Summary = activity.Summary,
         RepositoryFullName = activity.Repo.Name,
-        TimeText = DashboardRepositoryCardItem.FormatRelativeTime(activity.CreatedAt),
+        TimeText = RepositoryDisplayFormatter.FormatRelativeUpdate(activity.CreatedAt),
         Glyph = activity.Type switch
         {
             "PushEvent" => "\uE74A",
