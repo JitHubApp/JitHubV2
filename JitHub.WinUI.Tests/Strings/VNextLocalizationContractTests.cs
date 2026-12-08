@@ -178,11 +178,11 @@ public sealed class VNextLocalizationContractTests
     }
 
     [Fact]
-    public void RuntimeDashboardProfileRepositoryAndCommentCopyIsResourceBacked()
+    public void RuntimeProfileRepositoryAndCommentCopyIsResourceBacked()
     {
+        // The Home dashboard's text is resource-backed; that is covered by
+        // JitHub.Core.Tests' DashboardPageViewModelTextTests, which run the view model.
         string root = FindRepositoryRoot();
-        string dashboard = File.ReadAllText(Path.Combine(
-            root, "JitHub.WinUI", "ViewModels", "Dashboard", "DashboardPageViewModel.cs"));
         string profile = File.ReadAllText(Path.Combine(
             root, "JitHub.WinUI", "ViewModels", "Profile", "ProfilePageViewModel.cs"));
         string repository = File.ReadAllText(Path.Combine(
@@ -194,7 +194,6 @@ public sealed class VNextLocalizationContractTests
         string pseudoResources = File.ReadAllText(Path.Combine(
             root, "JitHub.WinUI", "Strings", "qps-ploc", "Resources.resw"));
 
-        Assert.Contains("Dashboard/Greeting/Default", dashboard, StringComparison.Ordinal);
         Assert.Contains("Profile.Status.Loading", profile, StringComparison.Ordinal);
         Assert.Contains("RepoDetail.Star.ActionUnavailable", repository, StringComparison.Ordinal);
         Assert.Contains("Comment.Menu.CopyLink", comments, StringComparison.Ordinal);
@@ -209,9 +208,6 @@ public sealed class VNextLocalizationContractTests
             Assert.Contains($"name=\"{key}\"", englishResources, StringComparison.Ordinal);
             Assert.Contains($"name=\"{key}\"", pseudoResources, StringComparison.Ordinal);
         }
-        Assert.DoesNotMatch(
-            new Regex(@"(?:DashboardStatusText|NotificationStatusText)\s*=\s*\""", RegexOptions.CultureInvariant),
-            dashboard);
         Assert.DoesNotMatch(
             new Regex(@"(?:StatusText|BioText|ReadmeEmptyText)\s*=\s*\""", RegexOptions.CultureInvariant),
             profile);

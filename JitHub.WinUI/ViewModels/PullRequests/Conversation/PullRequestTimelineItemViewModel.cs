@@ -4,7 +4,7 @@ using System.Linq;
 using System.Windows.Input;
 using JitHub.Core.Services.Localization;
 using JitHub.Core.Services.Profile;
-using JitHub.WinUI.Models.Activities;
+using JitHub.Core.ViewModels.Activities;
 using JitHub.WinUI.Models.LegacyGitHub;
 using JitHub.WinUI.Models.PullRequests.Conversation;
 

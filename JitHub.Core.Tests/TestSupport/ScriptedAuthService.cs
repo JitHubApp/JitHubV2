@@ -14,6 +14,21 @@ internal sealed class ScriptedAuthService : IAuthService
 
     public GitHubUser? AuthenticatedUser { get; set; } = new() { Id = 42, Login = "viewer" };
 
+    /// <summary>Gets or sets the user a refresh returns. Null means <see cref="AuthenticatedUser"/>.</summary>
+    public GitHubUser? RefreshedUser { get; set; }
+
+    public AuthSessionRecoveryState RecoveryState { get; set; }
+
+    /// <summary>Gets or sets the work a sign-in runs, so a test can make it fail or be cancelled.</summary>
+    public Func<Task> SignIn { get; set; } = static () => Task.CompletedTask;
+
+    public int SignInCount { get; private set; }
+
+    public int SignOutCount { get; private set; }
+
+    /// <summary>Gets the authentication failures reported to this service, oldest first.</summary>
+    public List<GitHubAuthenticationException> AuthenticationFailures { get; } = [];
+
     /// <summary>Gets or sets the token for each user. A blank or null token means no token.</summary>
     public Func<long, string?> Token { get; set; } = static _ => "token";
 
@@ -42,11 +57,15 @@ internal sealed class ScriptedAuthService : IAuthService
 
     public Task InitializeAsync() => Task.CompletedTask;
 
-    public Task Authenticate() => Task.CompletedTask;
+    public Task Authenticate()
+    {
+        SignInCount++;
+        return SignIn();
+    }
 
     public Task<bool> EnsureScopesAsync(params string[] scopes) => Task.FromResult(true);
 
-    public Task<GitHubUser?> RefreshAuthenticatedUserAsync() => Task.FromResult(AuthenticatedUser);
+    public Task<GitHubUser?> RefreshAuthenticatedUserAsync() => Task.FromResult(RefreshedUser ?? AuthenticatedUser);
 
     public string? GetToken(long userId) => Token(userId);
 
@@ -63,9 +82,11 @@ internal sealed class ScriptedAuthService : IAuthService
 
     public bool CheckAuth(long userId) => true;
 
-    public void SignOut()
-    {
-    }
+    public void SignOut() => SignOutCount++;
 
-    public bool HandleAuthenticationFailure(GitHubAuthenticationException exception) => true;
+    public bool HandleAuthenticationFailure(GitHubAuthenticationException exception)
+    {
+        AuthenticationFailures.Add(exception);
+        return true;
+    }
 }

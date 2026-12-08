@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
-using JitHub.WinUI.Models.Activities;
+using JitHub.Core.ViewModels.Activities;
 using JitHub.WinUI.Models.LegacyGitHub;
 using JitHub.WinUI.Models.PullRequests.Conversation;
 using JitHub.WinUI.ViewModels.Activities;
