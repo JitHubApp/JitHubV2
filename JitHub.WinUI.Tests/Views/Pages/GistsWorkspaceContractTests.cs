@@ -68,28 +68,12 @@ public sealed class GistsWorkspaceContractTests
         Assert.Contains("DurabilityWarningMessage", warning.Attribute("Message")?.Value, StringComparison.Ordinal);
     }
 
+    // The view model's paging, budgeted projection and account reset are covered by running it in
+    // JitHub.Core.Tests/ViewModels/Gists (GistsPageViewModelFilterTests, GistsPageViewModelLoadTests and
+    // GistsPageViewModelSynchronizationTests). This test checks only that the page keeps its scroll anchor.
     [Fact]
-    public void ViewModel_ProjectsOffThreadAndOnlyClearsAtAccountBoundary()
+    public void Page_KeepsItsScrollAnchorAcrossVisibleProjections()
     {
-        string source = File.ReadAllText(Path.Combine(
-            FindRepositoryRoot(),
-            "JitHub.Core",
-            "ViewModels",
-            "Gists",
-            "GistsPageViewModel.cs"));
-
-        Assert.Contains("private const int PageSize = 100", source, StringComparison.Ordinal);
-        Assert.Contains("GistLibraryProjection.CreateSnapshot", source, StringComparison.Ordinal);
-        Assert.Contains("Task.Run", source, StringComparison.Ordinal);
-        Assert.Contains("ApplyProjectionBudgetedAsync", source, StringComparison.Ordinal);
-        Assert.Contains("GistProjectionApplyPolicy.MaximumOperationsPerSlice", source, StringComparison.Ordinal);
-        Assert.Contains("Files.ApplySnapshot", source, StringComparison.Ordinal);
-        Assert.Equal(1, CountOccurrences(source, "Gists.Clear();"));
-        Assert.Equal(1, CountOccurrences(source, "Files.Clear();"));
-        Assert.Contains("ResetForAccountChange", source, StringComparison.Ordinal);
-        Assert.Contains("_activeAccountPartition", source, StringComparison.Ordinal);
-        Assert.Contains("SynchronizeAllPagesAsync", source, StringComparison.Ordinal);
-
         string pageSource = File.ReadAllText(Path.Combine(
             FindRepositoryRoot(),
             "JitHub.WinUI",
@@ -193,15 +177,11 @@ public sealed class GistsWorkspaceContractTests
         Assert.Contains("_activeDialog = null", source, StringComparison.Ordinal);
     }
 
+    // The view model's preview cap is covered by GistFileViewItemTests in JitHub.Core.Tests. This test
+    // checks only that the page's editor caps the text before it fills a TextBox.
     [Fact]
-    public void LargeFileContent_IsCappedBeforeAnyPreviewOrEditorTextBoxAssignment()
+    public void LargeFileContent_IsCappedBeforeAnyEditorTextBoxAssignment()
     {
-        string viewModelSource = File.ReadAllText(Path.Combine(
-            FindRepositoryRoot(),
-            "JitHub.Core",
-            "ViewModels",
-            "Gists",
-            "GistsPageViewModel.cs"));
         string pageSource = File.ReadAllText(Path.Combine(
             FindRepositoryRoot(),
             "JitHub.WinUI",
@@ -209,47 +189,30 @@ public sealed class GistsWorkspaceContractTests
             "Pages",
             "GistsPage.xaml.cs"));
 
-        Assert.Contains("GistFileRenderPolicy.Create(GistFileContentPolicy.GetPreviewText(file))", viewModelSource, StringComparison.Ordinal);
         Assert.Contains("GistFileRenderPolicy.Create(selected?.Content)", pageSource, StringComparison.Ordinal);
         Assert.Contains("content.MaxLength = GistFileRenderPolicy.MaximumPreviewCharacters", pageSource, StringComparison.Ordinal);
         Assert.Contains("content.Text = renderModel.PreviewText", pageSource, StringComparison.Ordinal);
         Assert.DoesNotContain("content.Text = selected?.Content", pageSource, StringComparison.Ordinal);
     }
 
+    // How the view model tracks, cancels and drains its background work is covered by
+    // GistsPageViewModelLifecycleTests in JitHub.Core.Tests. This test checks only how the page stops it.
     [Fact]
-    public void ViewModel_TracksAndDrainsBackgroundWorkBeforeTokenDisposal()
+    public void Page_StopsTheViewModelAndPassesItsCancellationToDialogWork()
     {
-        string source = File.ReadAllText(Path.Combine(
-            FindRepositoryRoot(),
-            "JitHub.Core",
-            "ViewModels",
-            "Gists",
-            "GistsPageViewModel.cs"));
         string pageSource = File.ReadAllText(Path.Combine(
             FindRepositoryRoot(),
             "JitHub.WinUI",
             "Views",
             "Pages",
             "GistsPage.xaml.cs"));
-        string compactSource = string.Concat(source.Where(static character => !char.IsWhiteSpace(character)));
 
-        Assert.Contains(
-            "TrackBackgroundTask(SynchronizeAllPagesAsync(accessToken,userId,generation,followsCommittedMutation,committedMutationDurabilityDegraded,source.Token),source);",
-            compactSource,
-            StringComparison.Ordinal);
-        Assert.Contains("TrackBackgroundTask(LoadSelectedDetailAsync", source, StringComparison.Ordinal);
-        Assert.Contains("TrackBackgroundTask(ApplySearchAfterDelayAsync", source, StringComparison.Ordinal);
-        Assert.Contains("TrackBackgroundTask(operationTask, source)", source, StringComparison.Ordinal);
-        Assert.Contains("public async Task StopAsync", source, StringComparison.Ordinal);
-        Assert.Contains("await _queryService.DrainBackgroundWorkAsync", source, StringComparison.Ordinal);
-        Assert.Contains("DisposeCancellationTokenSources();", source, StringComparison.Ordinal);
         Assert.Contains("_stopTask = StopAfterAsync(priorStop, pageCancellationTokenSource);", pageSource, StringComparison.Ordinal);
         Assert.Contains("await AwaitLatestStopAsync();", pageSource, StringComparison.Ordinal);
         Assert.Contains("saveAsync(session, cancellationToken)", pageSource, StringComparison.Ordinal);
         Assert.Contains("DeleteSelectedGistAsync(pageCancellationTokenSource.Token)", pageSource, StringComparison.Ordinal);
         Assert.DoesNotContain("_activeDialog?.Hide()", pageSource, StringComparison.Ordinal);
         Assert.DoesNotContain("saveAsync(session, default)", pageSource, StringComparison.Ordinal);
-        Assert.DoesNotContain("_ = SynchronizeAllPagesAsync", source, StringComparison.Ordinal);
     }
 
     [Fact]
