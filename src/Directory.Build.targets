@@ -1,0 +1,8 @@
+<Project>
+  <!-- PublicApiAnalyzers reports RS0048 when one of the two API files is
+       missing, but skips the project silently when both are, so require them. -->
+  <Target Name="JitHubRequirePublicApiFiles" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)\PublicAPI.Shipped.txt') or !Exists('$(MSBuildProjectDirectory)\PublicAPI.Unshipped.txt')"
+           Text="$(MSBuildProjectName) lacks PublicAPI.Shipped.txt or PublicAPI.Unshipped.txt next to its project file. Create both, each starting with '#nullable enable', then add the entries with the RS0016 code fix." />
+  </Target>
+</Project>

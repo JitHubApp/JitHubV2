@@ -70,6 +70,34 @@ jobs:
           --logger "trx;LogFileName=markdown-test-results.trx"
           --collect:"XPlat Code Coverage"
 
+      - name: Restore JitHub.Git tests
+        run: dotnet restore tests/JitHub.Git.Tests/JitHub.Git.Tests.csproj -p:Platform=x64
+
+      - name: Build JitHub.Git tests
+        run: dotnet build tests/JitHub.Git.Tests/JitHub.Git.Tests.csproj -c Debug -p:Platform=x64 --no-restore
+
+      # Includes the tests that run the installed Git for Windows in throwaway repositories.
+      - name: Run JitHub.Git tests
+        env:
+          JITHUB_GIT_INTEGRATION: '1'
+        run: >
+          dotnet test tests/JitHub.Git.Tests/JitHub.Git.Tests.csproj
+          -c Debug
+          -p:Platform=x64
+          --no-build
+          --results-directory TestResults/JitHub.Git
+          --logger "trx;LogFileName=git-test-results.trx"
+          --collect:"XPlat Code Coverage"
+
+      - name: Require every JitHub.Git test to run
+        shell: pwsh
+        run: |
+          [xml] $results = Get-Content -LiteralPath TestResults/JitHub.Git/git-test-results.trx -Raw
+          $counters = $results.TestRun.ResultSummary.Counters
+          if ([int] $counters.total -eq 0 -or [int] $counters.executed -ne [int] $counters.total) {
+            throw "JitHub.Git ran $($counters.executed) of $($counters.total) tests. Tests that use the real Git must not be skipped in CI."
+          }
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
