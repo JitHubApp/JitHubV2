@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Throwaway repositories with their own Git settings, shared by the tests of
+       JitHub.Git and the libraries built on it. -->
+  <PropertyGroup>
+    <RootNamespace>JitHub.Git.TestSupport</RootNamespace>
+    <AssemblyName>JitHub.Git.TestSupport</AssemblyName>
+  </PropertyGroup>
+</Project>

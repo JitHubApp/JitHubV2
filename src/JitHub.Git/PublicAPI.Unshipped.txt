@@ -1,0 +1,150 @@
+#nullable enable
+const JitHub.Git.Output.GitOutputRedactor.Replacement = "***" -> string!
+JitHub.Git.Discovery.GitDiscoveryResult
+JitHub.Git.Discovery.GitDiscoveryResult.GitDiscoveryResult(JitHub.Git.Discovery.GitDiscoveryStatus status, JitHub.Git.Discovery.GitInstallation? installation) -> void
+JitHub.Git.Discovery.GitDiscoveryResult.Installation.get -> JitHub.Git.Discovery.GitInstallation?
+JitHub.Git.Discovery.GitDiscoveryResult.Status.get -> JitHub.Git.Discovery.GitDiscoveryStatus
+JitHub.Git.Discovery.GitDiscoveryStatus
+JitHub.Git.Discovery.GitDiscoveryStatus.Missing = 1 -> JitHub.Git.Discovery.GitDiscoveryStatus
+JitHub.Git.Discovery.GitDiscoveryStatus.NotGitForWindows = 3 -> JitHub.Git.Discovery.GitDiscoveryStatus
+JitHub.Git.Discovery.GitDiscoveryStatus.Ready = 0 -> JitHub.Git.Discovery.GitDiscoveryStatus
+JitHub.Git.Discovery.GitDiscoveryStatus.UpdateRequired = 2 -> JitHub.Git.Discovery.GitDiscoveryStatus
+JitHub.Git.Discovery.GitInstallation
+JitHub.Git.Discovery.GitInstallation.ExecutablePath.get -> string!
+JitHub.Git.Discovery.GitInstallation.GitInstallation(string! executablePath, JitHub.Git.Discovery.GitVersion! version, JitHub.Git.Discovery.GitInstallationSource source) -> void
+JitHub.Git.Discovery.GitInstallation.Source.get -> JitHub.Git.Discovery.GitInstallationSource
+JitHub.Git.Discovery.GitInstallation.Version.get -> JitHub.Git.Discovery.GitVersion!
+JitHub.Git.Discovery.GitInstallationSource
+JitHub.Git.Discovery.GitInstallationSource.Path = 2 -> JitHub.Git.Discovery.GitInstallationSource
+JitHub.Git.Discovery.GitInstallationSource.Registry = 1 -> JitHub.Git.Discovery.GitInstallationSource
+JitHub.Git.Discovery.GitInstallationSource.Setting = 0 -> JitHub.Git.Discovery.GitInstallationSource
+JitHub.Git.Discovery.GitLocator
+JitHub.Git.Discovery.GitLocator.GitLocator(System.TimeProvider! timeProvider) -> void
+JitHub.Git.Discovery.GitLocator.LocateAsync(string? configuredExecutablePath, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<JitHub.Git.Discovery.GitDiscoveryResult!>!
+JitHub.Git.Discovery.GitVersion
+JitHub.Git.Discovery.GitVersion.CompareTo(JitHub.Git.Discovery.GitVersion? other) -> int
+JitHub.Git.Discovery.GitVersion.Equals(JitHub.Git.Discovery.GitVersion? other) -> bool
+JitHub.Git.Discovery.GitVersion.GitVersion(int major, int minor, int patch, int? releaseCandidate, int? windowsBuild) -> void
+JitHub.Git.Discovery.GitVersion.IsGitForWindows.get -> bool
+JitHub.Git.Discovery.GitVersion.Major.get -> int
+JitHub.Git.Discovery.GitVersion.Minor.get -> int
+JitHub.Git.Discovery.GitVersion.Patch.get -> int
+JitHub.Git.Discovery.GitVersion.ReleaseCandidate.get -> int?
+JitHub.Git.Discovery.GitVersion.WindowsBuild.get -> int?
+JitHub.Git.Discovery.GitVersionPolicy
+JitHub.Git.Discovery.GitVersionSupport
+JitHub.Git.Discovery.GitVersionSupport.NotGitForWindows = 2 -> JitHub.Git.Discovery.GitVersionSupport
+JitHub.Git.Discovery.GitVersionSupport.Supported = 0 -> JitHub.Git.Discovery.GitVersionSupport
+JitHub.Git.Discovery.GitVersionSupport.UpdateRequired = 1 -> JitHub.Git.Discovery.GitVersionSupport
+JitHub.Git.GitEngine
+JitHub.Git.GitEngine.DeleteFinishedOutputFiles() -> int
+JitHub.Git.GitEngine.GitEngine(JitHub.Git.Discovery.GitInstallation! installation, JitHub.Git.GitEngineOptions! options) -> void
+JitHub.Git.GitEngine.Installation.get -> JitHub.Git.Discovery.GitInstallation!
+JitHub.Git.GitEngineOptions
+JitHub.Git.GitEngineOptions.BackgroundTimeout.get -> System.TimeSpan
+JitHub.Git.GitEngineOptions.BackgroundTimeout.init -> void
+JitHub.Git.GitEngineOptions.GitEngineOptions(string! outputDirectory) -> void
+JitHub.Git.GitEngineOptions.OutputDirectory.get -> string!
+JitHub.Git.GitEngineOptions.TimeProvider.get -> System.TimeProvider!
+JitHub.Git.GitEngineOptions.TimeProvider.init -> void
+JitHub.Git.GitWorktree
+JitHub.Git.GitWorktree.GitWorktree(string! path, bool isOwnershipApproved) -> void
+JitHub.Git.GitWorktree.IsOwnershipApproved.get -> bool
+JitHub.Git.GitWorktree.Path.get -> string!
+JitHub.Git.Output.GitOutputRedactor
+JitHub.Git.Processes.GitCommandException
+JitHub.Git.Processes.GitCommandException.ErrorOutput.get -> string!
+JitHub.Git.Processes.GitCommandException.ExitCode.get -> int?
+JitHub.Git.Processes.GitCommandException.Failure.get -> JitHub.Git.Processes.GitCommandFailure
+JitHub.Git.Processes.GitCommandFailure
+JitHub.Git.Processes.GitCommandFailure.ExitCode = 1 -> JitHub.Git.Processes.GitCommandFailure
+JitHub.Git.Processes.GitCommandFailure.OutputTooLarge = 3 -> JitHub.Git.Processes.GitCommandFailure
+JitHub.Git.Processes.GitCommandFailure.StartFailed = 0 -> JitHub.Git.Processes.GitCommandFailure
+JitHub.Git.Processes.GitCommandFailure.TimedOut = 2 -> JitHub.Git.Processes.GitCommandFailure
+JitHub.Git.Processes.GitCommandFailure.UnexpectedOutput = 4 -> JitHub.Git.Processes.GitCommandFailure
+JitHub.Git.Repositories.GitObjectFormat
+JitHub.Git.Repositories.GitObjectFormat.Sha1 = 0 -> JitHub.Git.Repositories.GitObjectFormat
+JitHub.Git.Repositories.GitObjectFormat.Sha256 = 1 -> JitHub.Git.Repositories.GitObjectFormat
+JitHub.Git.Repositories.GitRepositoryLayout
+JitHub.Git.Repositories.GitRepositoryLayout.CommonDirectory.get -> string!
+JitHub.Git.Repositories.GitRepositoryLayout.GitDirectory.get -> string!
+JitHub.Git.Repositories.GitRepositoryLayout.GitRepositoryLayout(string! worktreePath, string! gitDirectory, string! commonDirectory, JitHub.Git.Repositories.GitObjectFormat objectFormat) -> void
+JitHub.Git.Repositories.GitRepositoryLayout.IsLinkedWorktree.get -> bool
+JitHub.Git.Repositories.GitRepositoryLayout.ObjectFormat.get -> JitHub.Git.Repositories.GitObjectFormat
+JitHub.Git.Repositories.GitRepositoryLayout.WorktreePath.get -> string!
+JitHub.Git.Repositories.GitRepositoryLayoutReader
+JitHub.Git.Repositories.GitRepositoryLayoutReader.GitRepositoryLayoutReader(JitHub.Git.GitEngine! engine) -> void
+JitHub.Git.Repositories.GitRepositoryLayoutReader.ReadAsync(JitHub.Git.GitWorktree! worktree, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<JitHub.Git.Repositories.GitRepositoryLayout?>!
+JitHub.Git.Safety.BackgroundGitWork
+JitHub.Git.Safety.BackgroundGitWork.Fetch = 1 -> JitHub.Git.Safety.BackgroundGitWork
+JitHub.Git.Safety.BackgroundGitWork.Status = 0 -> JitHub.Git.Safety.BackgroundGitWork
+JitHub.Git.Safety.RepositoryCommandInspector
+JitHub.Git.Safety.RepositoryCommandInspector.InspectAsync(JitHub.Git.GitWorktree! worktree, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<JitHub.Git.Safety.RepositoryCommandReport!>!
+JitHub.Git.Safety.RepositoryCommandInspector.RepositoryCommandInspector(JitHub.Git.GitEngine! engine) -> void
+JitHub.Git.Safety.RepositoryCommandReport
+JitHub.Git.Safety.RepositoryCommandReport.Blocks(JitHub.Git.Safety.BackgroundGitWork work) -> bool
+JitHub.Git.Safety.RepositoryCommandReport.RepositoryCommandReport(System.Collections.Generic.IReadOnlyList<JitHub.Git.Safety.RepositoryCommandSetting!>! settings) -> void
+JitHub.Git.Safety.RepositoryCommandReport.Settings.get -> System.Collections.Generic.IReadOnlyList<JitHub.Git.Safety.RepositoryCommandSetting!>!
+JitHub.Git.Safety.RepositoryCommandSetting
+JitHub.Git.Safety.RepositoryCommandSetting.Name.get -> string!
+JitHub.Git.Safety.RepositoryCommandSetting.Pauses.get -> JitHub.Git.Safety.BackgroundGitWork
+JitHub.Git.Safety.RepositoryCommandSetting.RepositoryCommandSetting(string! name, string! scope, JitHub.Git.Safety.BackgroundGitWork pauses) -> void
+JitHub.Git.Safety.RepositoryCommandSetting.Scope.get -> string!
+JitHub.Git.Status.GitBackgroundStatus
+JitHub.Git.Status.GitBackgroundStatus.Commands.get -> JitHub.Git.Safety.RepositoryCommandReport!
+JitHub.Git.Status.GitBackgroundStatus.GitBackgroundStatus(JitHub.Git.Status.GitStatusSnapshot? snapshot, JitHub.Git.Safety.RepositoryCommandReport! commands) -> void
+JitHub.Git.Status.GitBackgroundStatus.IsPaused.get -> bool
+JitHub.Git.Status.GitBackgroundStatus.Snapshot.get -> JitHub.Git.Status.GitStatusSnapshot?
+JitHub.Git.Status.GitBranchStatus
+JitHub.Git.Status.GitBranchStatus.Ahead.get -> int?
+JitHub.Git.Status.GitBranchStatus.Behind.get -> int?
+JitHub.Git.Status.GitBranchStatus.CommitId.get -> string?
+JitHub.Git.Status.GitBranchStatus.GitBranchStatus(string? commitId, string? headName, string? upstream, int? ahead, int? behind) -> void
+JitHub.Git.Status.GitBranchStatus.HeadName.get -> string?
+JitHub.Git.Status.GitBranchStatus.IsDetached.get -> bool
+JitHub.Git.Status.GitBranchStatus.Upstream.get -> string?
+JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.Added = 3 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.Copied = 6 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.Deleted = 4 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.Modified = 1 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.None = 0 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.Renamed = 5 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.TypeChanged = 2 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitChange.Unmerged = 7 -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitStatusEntry
+JitHub.Git.Status.GitStatusEntry.GitStatusEntry(JitHub.Git.Status.GitStatusEntryKind kind, string! path, string? originalPath, JitHub.Git.Status.GitChange indexChange, JitHub.Git.Status.GitChange worktreeChange, JitHub.Git.Status.GitSubmoduleState? submodule, string? indexObjectId) -> void
+JitHub.Git.Status.GitStatusEntry.IndexChange.get -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitStatusEntry.IndexObjectId.get -> string?
+JitHub.Git.Status.GitStatusEntry.Kind.get -> JitHub.Git.Status.GitStatusEntryKind
+JitHub.Git.Status.GitStatusEntry.OriginalPath.get -> string?
+JitHub.Git.Status.GitStatusEntry.Path.get -> string!
+JitHub.Git.Status.GitStatusEntry.Submodule.get -> JitHub.Git.Status.GitSubmoduleState?
+JitHub.Git.Status.GitStatusEntry.WorktreeChange.get -> JitHub.Git.Status.GitChange
+JitHub.Git.Status.GitStatusEntryKind
+JitHub.Git.Status.GitStatusEntryKind.Changed = 0 -> JitHub.Git.Status.GitStatusEntryKind
+JitHub.Git.Status.GitStatusEntryKind.Ignored = 4 -> JitHub.Git.Status.GitStatusEntryKind
+JitHub.Git.Status.GitStatusEntryKind.RenamedOrCopied = 1 -> JitHub.Git.Status.GitStatusEntryKind
+JitHub.Git.Status.GitStatusEntryKind.Unmerged = 2 -> JitHub.Git.Status.GitStatusEntryKind
+JitHub.Git.Status.GitStatusEntryKind.Untracked = 3 -> JitHub.Git.Status.GitStatusEntryKind
+JitHub.Git.Status.GitStatusReader
+JitHub.Git.Status.GitStatusReader.GitStatusReader(JitHub.Git.GitEngine! engine) -> void
+JitHub.Git.Status.GitStatusReader.ReadAsync(JitHub.Git.GitWorktree! worktree, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<JitHub.Git.Status.GitStatusSnapshot!>!
+JitHub.Git.Status.GitStatusReader.ReadInBackgroundAsync(JitHub.Git.GitWorktree! worktree, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<JitHub.Git.Status.GitBackgroundStatus!>!
+JitHub.Git.Status.GitStatusSnapshot
+JitHub.Git.Status.GitStatusSnapshot.Branch.get -> JitHub.Git.Status.GitBranchStatus!
+JitHub.Git.Status.GitStatusSnapshot.Entries.get -> System.Collections.Generic.IReadOnlyList<JitHub.Git.Status.GitStatusEntry!>!
+JitHub.Git.Status.GitStatusSnapshot.GitStatusSnapshot(JitHub.Git.Status.GitBranchStatus! branch, int stashCount, System.Collections.Generic.IReadOnlyList<JitHub.Git.Status.GitStatusEntry!>! entries) -> void
+JitHub.Git.Status.GitStatusSnapshot.StashCount.get -> int
+JitHub.Git.Status.GitSubmoduleState
+JitHub.Git.Status.GitSubmoduleState.CommitChanged.get -> bool
+JitHub.Git.Status.GitSubmoduleState.GitSubmoduleState(bool commitChanged, bool hasTrackedChanges, bool hasUntrackedFiles) -> void
+JitHub.Git.Status.GitSubmoduleState.HasTrackedChanges.get -> bool
+JitHub.Git.Status.GitSubmoduleState.HasUntrackedFiles.get -> bool
+override JitHub.Git.Discovery.GitVersion.Equals(object? obj) -> bool
+override JitHub.Git.Discovery.GitVersion.GetHashCode() -> int
+override JitHub.Git.Discovery.GitVersion.ToString() -> string!
+static JitHub.Git.Discovery.GitVersion.TryParse(string? text, out JitHub.Git.Discovery.GitVersion? version) -> bool
+static JitHub.Git.Discovery.GitVersionPolicy.Evaluate(JitHub.Git.Discovery.GitVersion! version) -> JitHub.Git.Discovery.GitVersionSupport
+static JitHub.Git.Discovery.GitVersionPolicy.MinimumSupported.get -> JitHub.Git.Discovery.GitVersion!
+static JitHub.Git.Output.GitOutputRedactor.Redact(string! text) -> string!
