@@ -63,7 +63,17 @@ internal sealed class ScriptedAuthService : IAuthService
         return SignIn();
     }
 
-    public Task<bool> EnsureScopesAsync(params string[] scopes) => Task.FromResult(true);
+    /// <summary>Gets or sets the answer to a scope request, so a test can refuse or fail it.</summary>
+    public Func<string[], Task<bool>> EnsureScopes { get; set; } = static _ => Task.FromResult(true);
+
+    /// <summary>Gets the scopes of each scope request, oldest first.</summary>
+    public List<string[]> ScopeRequests { get; } = [];
+
+    public Task<bool> EnsureScopesAsync(params string[] scopes)
+    {
+        ScopeRequests.Add(scopes);
+        return EnsureScopes(scopes);
+    }
 
     public Task<GitHubUser?> RefreshAuthenticatedUserAsync() => Task.FromResult(RefreshedUser ?? AuthenticatedUser);
 
