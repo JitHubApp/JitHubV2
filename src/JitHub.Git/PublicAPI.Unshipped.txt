@@ -1,5 +1,5 @@
 #nullable enable
-const JitHub.Git.Output.GitOutputRedactor.Replacement = "***" -> string!
+const JitHub.Git.Redaction.GitOutputRedactor.Replacement = "***" -> string!
 JitHub.Git.Discovery.GitDiscoveryResult
 JitHub.Git.Discovery.GitDiscoveryResult.GitDiscoveryResult(JitHub.Git.Discovery.GitDiscoveryStatus status, JitHub.Git.Discovery.GitInstallation? installation) -> void
 JitHub.Git.Discovery.GitDiscoveryResult.Installation.get -> JitHub.Git.Discovery.GitInstallation?
@@ -51,7 +51,7 @@ JitHub.Git.GitWorktree
 JitHub.Git.GitWorktree.GitWorktree(string! path, bool isOwnershipApproved) -> void
 JitHub.Git.GitWorktree.IsOwnershipApproved.get -> bool
 JitHub.Git.GitWorktree.Path.get -> string!
-JitHub.Git.Output.GitOutputRedactor
+JitHub.Git.Redaction.GitOutputRedactor
 JitHub.Git.Processes.GitCommandException
 JitHub.Git.Processes.GitCommandException.ErrorOutput.get -> string!
 JitHub.Git.Processes.GitCommandException.ExitCode.get -> int?
@@ -147,4 +147,4 @@ override JitHub.Git.Discovery.GitVersion.ToString() -> string!
 static JitHub.Git.Discovery.GitVersion.TryParse(string? text, out JitHub.Git.Discovery.GitVersion? version) -> bool
 static JitHub.Git.Discovery.GitVersionPolicy.Evaluate(JitHub.Git.Discovery.GitVersion! version) -> JitHub.Git.Discovery.GitVersionSupport
 static JitHub.Git.Discovery.GitVersionPolicy.MinimumSupported.get -> JitHub.Git.Discovery.GitVersion!
-static JitHub.Git.Output.GitOutputRedactor.Redact(string! text) -> string!
+static JitHub.Git.Redaction.GitOutputRedactor.Redact(string! text) -> string!

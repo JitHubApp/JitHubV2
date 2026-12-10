@@ -1,5 +1,5 @@
 using System.Collections.Frozen;
-using JitHub.Git.Output;
+using JitHub.Git.Redaction;
 
 namespace JitHub.Git.Safety.Internal;
 

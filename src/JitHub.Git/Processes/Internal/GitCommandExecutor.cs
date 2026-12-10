@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Text;
 using JitHub.Git.Discovery;
-using JitHub.Git.Output;
+using JitHub.Git.Redaction;
 
 namespace JitHub.Git.Processes.Internal;
 
